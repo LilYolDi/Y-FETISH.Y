@@ -1,614 +1,150 @@
-document.addEventListener("DOMContentLoaded", () => {
 
-    const form = document.getElementById("publishForm");
-    const photo = document.getElementById("photo");
-    const photoPreview = document.getElementById("photoPreview");
+document.addEventListener('DOMContentLoaded', () => {
 
-    const country = document.getElementById("country");
-    const city = document.getElementById("city");
+    const form = document.getElementById('adForm');
+    const button = document.getElementById('submitButton');
+    const message = document.getElementById('message');
 
-    const description = document.getElementById("description");
-    const descriptionCount = document.getElementById("descriptionCount");
+    const photoInput = document.getElementById('photo');
+    const preview = document.getElementById('preview');
 
-    const submitButton = document.getElementById("submitButton");
+    if (!form || !button || !message) {
+        console.error('Не найдены элементы формы публикации');
+        return;
+    }
 
-    const formError = document.getElementById("formError");
-    const formSuccess = document.getElementById("formSuccess");
-    const authMessage = document.getElementById("authMessage");
+    // =====================================
+    // ПРЕДПРОСМОТР ФОТОГРАФИИ
+    // =====================================
 
-    const menu = document.getElementById("sideMenu");
-    const menuButton = document.getElementById("menuButton");
-    const closeMenu = document.getElementById("closeMenu");
-    const overlay = document.getElementById("menuOverlay");
+    let previewUrl = null;
 
+    photoInput.addEventListener('change', () => {
 
-    /*
-     * =========================
-     * ГОРОДА
-     * =========================
-     */
+        const file = photoInput.files[0];
 
-    const cities = {
-
-        "Украина": [
-            "Киев",
-            "Львов",
-            "Одесса",
-            "Днепр",
-            "Харьков",
-            "Запорожье",
-            "Винница",
-            "Полтава",
-            "Черкассы",
-            "Ивано-Франковск"
-        ],
-
-        "Россия": [
-            "Москва",
-            "Санкт-Петербург",
-            "Казань",
-            "Екатеринбург",
-            "Новосибирск",
-            "Нижний Новгород",
-            "Самара",
-            "Ростов-на-Дону",
-            "Краснодар",
-            "Воронеж"
-        ]
-
-    };
-
-
-    /*
-     * =========================
-     * ВЫБОР СТРАНЫ / ГОРОДА
-     * =========================
-     */
-
-    country.addEventListener("change", () => {
-
-        city.innerHTML = "";
-
-        const firstOption = document.createElement("option");
-
-        firstOption.value = "";
-        firstOption.textContent = "Выберите город";
-
-        city.appendChild(firstOption);
-
-        const selected = country.value;
-
-        if (!selected) {
-            return;
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
         }
 
-        const list = cities[selected] || [];
-
-        list.forEach((cityName) => {
-
-            const option = document.createElement("option");
-
-            option.value = cityName;
-            option.textContent = cityName;
-
-            city.appendChild(option);
-
-        });
-
-    });
-
-
-    /*
-     * =========================
-     * ПРЕДПРОСМОТР ФОТО
-     * =========================
-     */
-
-    photo.addEventListener("change", () => {
-
-        const file = photo.files[0];
-
         if (!file) {
+            preview.style.display = 'none';
+            preview.src = '';
             return;
         }
 
         const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
+            'image/jpeg',
+            'image/png',
+            'image/webp'
         ];
 
         if (!allowedTypes.includes(file.type)) {
-
-            showError(
-                "Можно загружать только JPG, PNG или WebP."
-            );
-
-            photo.value = "";
-            photoPreview.innerHTML = "";
-
+            message.textContent = 'Разрешены только JPG, PNG и WebP.';
+            photoInput.value = '';
+            preview.style.display = 'none';
             return;
         }
 
-        const maxSize = 5 * 1024 * 1024;
-
-        if (file.size > maxSize) {
-
-            showError(
-                "Размер фотографии не должен превышать 5 МБ."
-            );
-
-            photo.value = "";
-            photoPreview.innerHTML = "";
-
+        if (file.size > 5 * 1024 * 1024) {
+            message.textContent = 'Размер фотографии не должен превышать 5 МБ.';
+            photoInput.value = '';
+            preview.style.display = 'none';
             return;
         }
 
-        const reader = new FileReader();
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.style.display = 'block';
 
-        reader.onload = (event) => {
-
-            photoPreview.innerHTML = `
-                <img
-                    src="${event.target.result}"
-                    alt="Предпросмотр"
-                >
-            `;
-
-        };
-
-        reader.readAsDataURL(file);
-
-        clearMessages();
-
+        message.textContent = '';
     });
 
+    // =====================================
+    // ПУБЛИКАЦИЯ БЕЗ РЕГИСТРАЦИИ
+    // =====================================
 
-    /*
-     * =========================
-     * СЧЁТЧИК ОПИСАНИЯ
-     * =========================
-     */
-
-    description.addEventListener("input", () => {
-
-        descriptionCount.textContent =
-            description.value.length;
-
-    });
-
-
-    /*
-     * =========================
-     * МЕНЮ
-     * =========================
-     */
-
-    function openMenu() {
-
-        menu.classList.add("open");
-        overlay.classList.
-		
-		
-	add("visible");
-
-        document.body.style.overflow = "hidden";
-
-    }
-
-
-    function closeMenuFunc() {
-
-        menu.classList.remove("open");
-        overlay.classList.remove("visible");
-
-        document.body.style.overflow = "";
-
-    }
-
-
-    if (menuButton) {
-        menuButton.addEventListener(
-            "click",
-            openMenu
-        );
-    }
-
-
-    if (closeMenu) {
-        closeMenu.addEventListener(
-            "click",
-            closeMenuFunc
-        );
-    }
-
-
-    if (overlay) {
-        overlay.addEventListener(
-            "click",
-            closeMenuFunc
-        );
-    }
-
-
-    document.addEventListener("keydown", (event) => {
-
-        if (event.key === "Escape") {
-            closeMenuFunc();
-        }
-
-    });
-
-
-    /*
-     * =========================
-     * ПРОВЕРКА АВТОРИЗАЦИИ
-     * =========================
-     */
-
-    async function checkAuth() {
-
-        try {
-
-            const response = await fetch(
-                "/api/auth/me",
-                {
-                    credentials: "include"
-                }
-            );
-
-
-            if (!response.ok) {
-
-                showAuthRequired();
-
-                return false;
-            }
-
-
-            const data = await response.json();
-
-
-            if (!data.user) {
-
-                showAuthRequired();
-
-                return false;
-            }
-
-
-            hideAuthRequired();
-
-            return true;
-
-
-        } catch (error) {
-
-            console.error(
-                "Ошибка проверки авторизации:",
-                error
-            );
-
-            /*
-             * Если server.js временно не содержит
-             * /api/auth/me, форму не блокируем.
-             */
-
-            hideAuthRequired();
-
-            return true;
-        }
-
-    }
-
-
-    function showAuthRequired() {
-
-        if (authMessage) {
-            authMessage.classList.remove("hidden");
-        }
-
-        if (form) {
-            form.classList.add("hidden");
-        }
-
-    }
-
-
-    function hideAuthRequired() {
-
-        if (authMessage) {
-            authMessage.classList.add("hidden");
-        }
-
-        if (form) {
-            form.classList.remove("hidden");
-        }
-
-    }
-
-
-    /*
-     * =========================
-     * ОТПРАВКА ФОРМЫ
-     * =========================
-     */
-
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener('submit', async (event) => {
 
         event.preventDefault();
 
-        clearMessages();
-
-
-        /*
-         * HTML-проверка формы
-         */
+        message.textContent = '';
 
         if (!form.checkValidity()) {
-
             form.reportValidity();
-
             return;
         }
 
+        const title = document.getElementById('title').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const telegram = document.getElementById('telegram').value.trim();
+        const channel = document.getElementById('channel').value.trim();
 
-        /*
-         * ПРОВЕРКА ВОЗРАСТА
-         */
-
-        const age = Number(
-            document.getElementById("age").value
-        );
-
-
-        if (age < 18 || age > 99) {
-
-            showError(
-                "Возраст должен быть от 18 до 99 лет."
-            );
-
+        if (!title || !description || !city || !telegram) {
+            message.textContent = 'Заполните все обязательные поля.';
             return;
         }
 
+        const formData = new FormData();
 
-        /*
-         * ПРОВЕРКА ЦЕЛИ ЗНАКОМСТВА
-         */
+        formData.append('title', title);
+        formData.append('description', description);
+        formData.append('city', city);
+        formData.append('telegram', telegram);
+        formData.append('channel', channel);
 
-        const selectedGoal =
-            document.querySelector(
-                'input[name="goal"]:checked'
-            );
-
-
-        if (!selectedGoal) {
-
-            showError(
-                "Выберите цель знакомства."
-            );
-
-            return;
+        if (photoInput.files[0]) {
+            formData.append('photo', photoInput.files[0]);
         }
 
-
-        /*
-         * FORM DATA
-         */
-
-        const formData = new FormData(form);
-
-        formData.set(
-            "goal",
-            selectedGoal.value
-        );
-
-
-        /*
-         * КНОПКА
-         */
-
-        submitButton.disabled = true;
-
-        submitButton.textContent =
-            "Публикуем...";
-
+        button.disabled = true;
+        button.textContent = 'Публикуем...';
 
         try {
 
-            const response = await fetch(
-                "/api/profiles",
-                {
-                    method: "POST",
+            const response = await fetch('/api/ads', {
+                method: 'POST',
+                body: formData
+            });
 
-                    body: formData,
-
-                    credentials: "include"
-                }
-            );
-
-
-            const data = await readResponse(
-                response
-            );
-
+            const result = await response.json();
 
             if (!response.ok) {
-
                 throw new Error(
-                    data.message ||
-                    data.error ||
-                    "Не удалось опубликовать анкету."
+                    result.error || 'Не удалось опубликовать объявление.'
                 );
             }
-			
-			
-	/*
-             * УСПЕШНАЯ ПУБЛИКАЦИЯ
-             */
 
-            showSuccess(
-                "Анкета успешно опубликована."
-            );
+            message.textContent = 'Объявление успешно опубликовано!';
 
+            message.style.color = 'green';
 
-            /*
-             * Переход к анкетам
-             */
+            form.reset();
 
-            setTimeout(() => {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
 
-                window.location.href =
-                    "./profiles.html";
-
-            }, 900);
-
+            preview.src = '';
+            preview.style.display = 'none';
 
         } catch (error) {
 
-            console.error(
-                "Ошибка публикации:",
-                error
-            );
+            console.error('Ошибка публикации:', error);
 
+            message.textContent = 'Ошибка: ' + error.message;
+            message.style.color = 'red';
 
-            showError(
-                error.message ||
-                "Произошла ошибка при публикации анкеты."
-            );
+        } finally {
 
-
-            submitButton.disabled = false;
-
-            submitButton.textContent =
-                "Опубликовать анкету";
+            button.disabled = false;
+            button.textContent = 'Опубликовать';
 
         }
 
     });
-
-
-    /*
-     * =========================
-     * ОШИБКА
-     * =========================
-     */
-
-    function showError(message) {
-
-        formError.textContent = message;
-
-        formError.classList.remove("hidden");
-
-        formSuccess.classList.add("hidden");
-
-        formError.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
-    }
-
-
-    /*
-     * =========================
-     * УСПЕХ
-     * =========================
-     */
-
-    function showSuccess(message) {
-
-        formSuccess.textContent = message;
-
-        formSuccess.classList.remove("hidden");
-
-        formError.classList.add("hidden");
-
-    }
-
-
-    /*
-     * =========================
-     * ОЧИСТКА СООБЩЕНИЙ
-     * =========================
-     */
-
-    function clearMessages() {
-
-        formError.classList.add("hidden");
-
-        formSuccess.classList.add("hidden");
-
-    }
-
-
-    /*
-     * =========================
-     * ЧТЕНИЕ ОТВЕТА СЕРВЕРА
-     * =========================
-     */
-
-    async function readResponse(response) {
-
-        const type =
-            response.headers.get("content-type") || "";
-
-
-        if (
-            type.includes("application/json")
-        ) {
-
-            return await response.json();
-
-        }
-
-
-        const text =
-            await response.text();
-
-
-        return {
-            message: text
-        };
-
-    }
-
-
-    /*
-     * =========================
-     * START
-     * =========================
-     */
-
-    checkAuth();
-
-});
-
-
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const menuButton = document.getElementById("menuButton");
-    const closeMenu = document.getElementById("closeMenu");
-    const sideMenu = document.getElementById("sideMenu");
-    const menuOverlay = document.getElementById("menuOverlay");
-
-    function openMenu() {
-        sideMenu.classList.add("open");
-        menuOverlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-    }
-
-    function closeMenuFunc() {
-        sideMenu.classList.remove("open");
-        menuOverlay.classList.remove("open");
-        document.body.style.overflow = "";
-    }
-
-    menuButton.addEventListener("click", openMenu);
-
-    closeMenu.addEventListener("click", closeMenuFunc);
-
-    menuOverlay.addEventListener("click", closeMenuFunc);
 
 });
