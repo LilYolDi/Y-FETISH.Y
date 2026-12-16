@@ -86,156 +86,6 @@
         .seo-content p {
             margin: 0 0 15px;
         }
-
-        /* МЕНЮ АВАТАРКИ */
-
-        #account {
-            position: relative;
-        }
-
-        #accountButton {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .account-dropdown {
-            position: absolute;
-            top: calc(100% + 12px);
-            right: 0;
-            z-index: 9999;
-            width: 280px;
-            max-width: calc(100vw - 24px);
-            max-height: 75vh;
-            overflow-y: auto;
-            padding: 16px;
-            box-sizing: border-box;
-            background: #171717;
-            border: 1px solid #b58a32;
-            border-radius: 12px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-        }
-
-        .account-dropdown[hidden],
-        .my-ads-panel[hidden] {
-            display: none !important;
-        }
-
-        .account-email {
-            display: block;
-            padding: 5px 3px 14px;
-            margin-bottom: 12px;
-            color: #f3d47c;
-            font-size: 13px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-            border-bottom: 1px solid rgba(220, 180, 75, 0.3);
-        }
-
-        .account-menu-link,
-        .account-menu-button,
-        .account-menu-logout {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            text-align: center;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .account-menu-link {
-            margin-bottom: 9px;
-            color: #17120a;
-            background: linear-gradient(180deg, #fff2b0, #c58a18);
-        }
-
-        .account-menu-button {
-            margin-bottom: 10px;
-            color: #f3d47c;
-            background: #29251b;
-            border: 1px solid #b58a32;
-        }
-
-        .account-menu-logout {
-            margin-top: 12px;
-            color: #fff;
-            background: #292020;
-            border: 1px solid #9e3434;
-        }
-
-        .account-menu-link:hover,
-        .account-menu-button:hover,
-        .account-menu-logout:hover {
-            filter: brightness(1.12);
-        }
-
-        .my-ads-panel {
-            padding: 10px 0;
-            border-top: 1px solid rgba(220, 180, 75, 0.3);
-            border-bottom: 1px solid rgba(220, 180, 75, 0.3);
-        }
-
-        .my-ads-title {
-            margin: 0 0 10px;
-            color: #f3d47c;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .my-ads-message {
-            margin: 8px 0;
-            color: #ccc;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .my-ad-item {
-            padding: 10px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .my-ad-name {
-            display: block;
-            margin-bottom: 4px;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .my-ad-city {
-            display: block;
-            margin-bottom: 8px;
-            color: #aaa;
-            font-size: 12px;
-        }
-
-        .my-ad-delete {
-            width: 100%;
-            padding: 8px;
-            color: #fff;
-            background: #642626;
-            border: 1px solid #a94444;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .my-ad-delete:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
-
-        @media (max-width: 400px) {
-            .account-dropdown {
-                right: -5px;
-            }
-        }
     </style>
 </head>
 
@@ -246,59 +96,6 @@
     <div class="logo logo-gold">Y-FETISH</div>
 
     <div class="header-right">
-
-        <div id="account" class="account">
-
-            <button
-                type="button"
-                class="account-icon-button"
-                id="accountButton"
-                aria-label="Аккаунт"
-                title="Аккаунт"
-                aria-expanded="false"
-                aria-controls="accountDropdown"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-                </svg>
-            </button>
-
-            <div id="accountDropdown" class="account-dropdown" hidden>
-
-                <div id="accountEmail" class="account-email"></div>
-
-                <a href="./publish.html" class="account-menu-link">
-                    + Добавить анкету
-                </a>
-
-                <button
-                    id="myAdsToggle"
-                    class="account-menu-button"
-                    type="button"
-                    aria-expanded="false"
-                >
-                    Мои анкеты
-                </button>
-
-                <div id="myAdsPanel" class="my-ads-panel" hidden>
-                    <div class="my-ads-title">Мои опубликованные анкеты</div>
-                    <div id="myAdsList">
-                        <p class="my-ads-message">Загрузка...</p>
-                    </div>
-                </div>
-
-                <button
-                    id="logout"
-                    class="account-menu-logout"
-                    type="button"
-                >
-                    Выйти из аккаунта
-                </button>
-
-            </div>
-
-        </div>
 
         <button
             id="menuButton"
@@ -640,412 +437,166 @@
 </a>
 
 
+<!-- ОСНОВНОЙ СКРИПТ ФИЛЬТРОВ И МЕНЮ -->
+
 <script src="./profiles.js" defer></script>
 
 
-<!-- ЗАГРУЗКА АНКЕТ -->
+<!-- ЗАГРУЗКА АНКЕТ ИЗ SUPABASE -->
 
 <script>
-document.addEventListener('DOMContentLoaded', async function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const normalProfiles = document.getElementById('normalProfiles');
-    const count = document.getElementById('count');
-    const citySelect = document.getElementById('city');
-    const searchButton = document.getElementById('searchButton');
-    const resetButton = document.getElementById('resetButton');
-    const empty = document.getElementById('empty');
-
-    let ads = [];
+    const normalProfiles = document.getElementById("normalProfiles");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
 
     async function loadAds() {
         try {
-            const response = await fetch('/api/ads');
+            const response = await fetch("/api/ads");
 
             if (!response.ok) {
-                throw new Error('Не удалось загрузить объявления');
+                throw new Error("Не удалось загрузить объявления");
             }
 
-            ads = await response.json();
+            const ads = await response.json();
 
             renderAds(ads);
-            updateCities(ads);
 
         } catch (error) {
-            console.error('Ошибка загрузки анкет:', error);
-            count.textContent = '0';
+            console.error("Ошибка загрузки анкет:", error);
+
+            normalProfiles.innerHTML = `
+                <p class="my-ads-message">
+                    Не удалось загрузить анкеты. Попробуйте обновить страницу.
+                </p>
+            `;
         }
     }
 
-    window.reloadPublicAds = loadAds;
+    function renderAds(ads) {
 
-    function renderAds(list) {
+        normalProfiles.innerHTML = "";
 
-        normalProfiles.innerHTML = '';
-        count.textContent = list.length;
+        if (!Array.isArray(ads) || ads.length === 0) {
+            updatePageCount();
 
-        if (list.length === 0) {
-            empty.classList.remove('hidden');
             return;
         }
 
-        empty.classList.add('hidden');
+        ads.forEach(function (ad) {
 
-        list.forEach(function (ad) {
+            const card = document.createElement("div");
+            card.className = "profile-card";
+            card.dataset.city = ad.city || "";
+            card.dataset.vip = "false";
 
-            const card = document.createElement('div');
-            card.className = 'profile-card';
+            const image = document.createElement("img");
+            image.src = ad.photo || "images/1.jpg";
+            image.alt = ad.title || "Анкета";
+            image.loading = "lazy";
 
-            const image = document.createElement('img');
-            image.src = ad.photo || 'images/1.jpg';
-            image.alt = ad.title || 'Анкета';
+            image.onerror = function () {
+                image.onerror = null;
+                image.src = "images/1.jpg";
+            };
 
-            const info = document.createElement('div');
-            info.className = 'profile-info';
+            const info = document.createElement("div");
+            info.className = "profile-info";
 
-            const title = document.createElement('h3');
-            title.textContent = ad.title || 'Без имени';
+            const title = document.createElement("h3");
+            title.textContent = ad.title || "Без имени";
 
-            const description = document.createElement('p');
-            description.textContent = ad.description || '';
+            const city = document.createElement("p");
+            city.textContent = ad.city || "";
 
-            const city = document.createElement('p');
-            city.textContent = ad.city || '';
-
-            const button = document.createElement('a');
-            button.className = 'telegram-button';
-            button.textContent = 'Канал Госпожи';
-            button.target = '_blank';
-            button.rel = 'noopener noreferrer';
-
-            if (ad.channel) {
-                button.onclick = function () {
-                    window.open(ad.channel, '_blank');
-                };
-            } else {
-                button.textContent = 'Канал не указан';
-                button.style.pointerEvents = 'none';
-            }
-
-            const telegramButton = document.createElement('a');
-            telegramButton.className = 'telegram-button';
-            telegramButton.textContent = '💬 Написать в Telegram';
-            telegramButton.target = '_blank';
-            telegramButton.rel = 'noopener noreferrer';
-
-            if (ad.telegram) {
-
-                let username = ad.telegram.trim();
-
-                if (username.startsWith('@')) {
-                    username = username.substring(1);
-                }
-
-                telegramButton.href = 'https://t.me/' + username;
-
-            } else {
-                telegramButton.href = '#';
-                telegramButton.textContent = 'Telegram не указан';
-                telegramButton.style.pointerEvents = 'none';
-            }
+            const description = document.createElement("p");
+            description.textContent = ad.description || "";
 
             info.appendChild(title);
             info.appendChild(city);
             info.appendChild(description);
-            info.appendChild(button);
-            info.appendChild(telegramButton);
+
+            if (ad.channel) {
+                const channelUrl = getSafeUrl(ad.channel);
+
+                if (channelUrl) {
+                    const channelButton = document.createElement("a");
+                    channelButton.className = "telegram-button";
+                    channelButton.textContent = "Канал";
+                    channelButton.href = channelUrl;
+                    channelButton.target = "_blank";
+                    channelButton.rel = "noopener noreferrer";
+
+                    info.appendChild(channelButton);
+                }
+            }
+
+            if (ad.telegram) {
+                let username = String(ad.telegram).trim();
+
+                username = username.replace(/^@/, "");
+
+                if (/^[a-zA-Z0-9_]{5,32}$/.test(username)) {
+                    const telegramButton = document.createElement("a");
+
+                    telegramButton.className = "telegram-button";
+                    telegramButton.textContent = "💬 Написать в Telegram";
+                    telegramButton.href = "https://t.me/" + username;
+                    telegramButton.target = "_blank";
+                    telegramButton.rel = "noopener noreferrer";
+
+                    info.appendChild(telegramButton);
+                }
+            }
 
             card.appendChild(image);
             card.appendChild(info);
 
             normalProfiles.appendChild(card);
         });
+
+        updatePageCount();
     }
 
-    function updateCities(list) {
+    function getSafeUrl(value) {
+        try {
+            let url = String(value).trim();
 
-        const cities = [];
-
-        list.forEach(function (ad) {
-            if (ad.city && !cities.includes(ad.city)) {
-                cities.push(ad.city);
+            if (!/^https?:\/\//i.test(url)) {
+                url = "https://" + url;
             }
-        });
 
-        cities.sort();
+            const parsed = new URL(url);
 
-        citySelect.innerHTML =
-            '<option value="all">Все города</option>';
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+                return null;
+            }
 
-        cities.forEach(function (city) {
-            const option = document.createElement('option');
-            option.value = city;
-            option.textContent = city;
-            citySelect.appendChild(option);
-        });
+            return parsed.href;
+
+        } catch (error) {
+            return null;
+        }
     }
 
-    searchButton.addEventListener('click', function () {
+    function updatePageCount() {
+        const cards = document.querySelectorAll(".profile-card");
 
-        const selectedCity = citySelect.value;
-        let filtered = ads;
+        const visibleCards = Array.from(cards).filter(function (card) {
+            return card.style.display !== "none";
+        });
 
-        if (selectedCity !== 'all') {
-            filtered = ads.filter(function (ad) {
-                return ad.city === selectedCity;
-            });
+        count.textContent = visibleCards.length;
+
+        if (empty) {
+            empty.classList.toggle("hidden", visibleCards.length !== 0);
         }
+    }
 
-        renderAds(filtered);
-    });
-
-    resetButton.addEventListener('click', function () {
-        citySelect.value = 'all';
-        renderAds(ads);
-    });
+    window.reloadPublicAds = loadAds;
 
     loadAds();
-});
-</script>
-
-
-<!-- МЕНЮ АВАТАРКИ И МОИ АНКЕТЫ -->
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const account = document.getElementById("account");
-    const accountButton = document.getElementById("accountButton");
-    const accountDropdown = document.getElementById("accountDropdown");
-    const accountEmail = document.getElementById("accountEmail");
-
-    const myAdsToggle = document.getElementById("myAdsToggle");
-    const myAdsPanel = document.getElementById("myAdsPanel");
-    const myAdsList = document.getElementById("myAdsList");
-
-    let authenticated = false;
-    let myAdsLoaded = false;
-
-    function closeAccountMenu() {
-        accountDropdown.hidden = true;
-        accountButton.setAttribute("aria-expanded", "false");
-    }
-
-    function openAccountMenu() {
-        accountDropdown.hidden = false;
-        accountButton.setAttribute("aria-expanded", "true");
-    }
-
-    async function checkAccount() {
-        try {
-            const response = await fetch("/api/auth/me", {
-                credentials: "same-origin"
-            });
-
-            if (!response.ok) {
-                authenticated = false;
-                return;
-            }
-
-            const data = await response.json();
-
-            if (data.user && data.user.email) {
-                authenticated = true;
-                accountEmail.textContent = data.user.email;
-
-                accountButton.title = "Мой аккаунт";
-                accountButton.setAttribute("aria-label", "Мой аккаунт");
-            }
-
-        } catch (error) {
-            console.error("Ошибка проверки аккаунта:", error);
-            authenticated = false;
-        }
-    }
-
-    async function loadMyAds() {
-
-        myAdsList.innerHTML =
-            '<p class="my-ads-message">Загрузка анкет...</p>';
-
-        try {
-            const response = await fetch("/api/my-ads", {
-                credentials: "same-origin"
-            });
-
-            if (response.status === 401) {
-                myAdsList.innerHTML =
-                    '<p class="my-ads-message">Войдите в аккаунт, чтобы увидеть свои анкеты.</p>';
-                return;
-            }
-
-            if (!response.ok) {
-                throw new Error("Не удалось получить список анкет");
-            }
-
-            const ads = await response.json();
-
-            myAdsList.innerHTML = "";
-            myAdsLoaded = true;
-
-            if (!ads.length) {
-                myAdsList.innerHTML =
-                    '<p class="my-ads-message">У вас пока нет опубликованных анкет.</p>';
-                return;
-            }
-
-            ads.forEach(function (ad) {
-
-                const item = document.createElement("div");
-                item.className = "my-ad-item";
-
-                const name = document.createElement("span");
-                name.className = "my-ad-name";
-                name.textContent = ad.title || "Анкета без названия";
-
-                const city = document.createElement("span");
-                city.className = "my-ad-city";
-                city.textContent = ad.city || "";
-
-                const deleteButton = document.createElement("button");
-                deleteButton.type = "button";
-                deleteButton.className = "my-ad-delete";
-                deleteButton.textContent = "Удалить анкету";
-
-                deleteButton.addEventListener("click", async function () {
-
-                    const confirmed = confirm(
-                        'Удалить анкету "' +
-                        (ad.title || "Без названия") +
-                        '"? Это действие нельзя отменить.'
-                    );
-
-                    if (!confirmed) {
-                        return;
-                    }
-
-                    deleteButton.disabled = true;
-                    deleteButton.textContent = "Удаление...";
-
-                    try {
-                        const deleteResponse = await fetch(
-                            "/api/ads/" + encodeURIComponent(ad.id),
-                            {
-                                method: "DELETE",
-                                credentials: "same-origin"
-                            }
-                        );
-
-                        const result = await deleteResponse.json();
-
-                        if (!deleteResponse.ok) {
-                            throw new Error(
-                                result.error || "Не удалось удалить анкету"
-                            );
-                        }
-
-                        item.remove();
-
-                        if (!myAdsList.querySelector(".my-ad-item")) {
-                            myAdsList.innerHTML =
-                                '<p class="my-ads-message">У вас пока нет опубликованных анкет.</p>';
-                        }
-
-                        if (typeof window.reloadPublicAds === "function") {
-                            window.reloadPublicAds();
-                        }
-
-                    } catch (error) {
-                        alert(error.message);
-                        deleteButton.disabled = false;
-                        deleteButton.textContent = "Удалить анкету";
-                    }
-                });
-
-                item.appendChild(name);
-                item.appendChild(city);
-                item.appendChild(deleteButton);
-
-                myAdsList.appendChild(item);
-            });
-
-        } catch (error) {
-            console.error("Ошибка загрузки своих анкет:", error);
-
-            myAdsList.innerHTML =
-                '<p class="my-ads-message">Ошибка загрузки. Попробуйте ещё раз.</p>';
-
-            myAdsLoaded = false;
-        }
-    }
-
-    accountButton.addEventListener("click", function () {
-
-        if (!authenticated) {
-            window.location.href = "./account.html";
-            return;
-        }
-
-        if (accountDropdown.hidden) {
-            openAccountMenu();
-        } else {
-            closeAccountMenu();
-        }
-    });
-
-    myAdsToggle.addEventListener("click", async function () {
-
-        const willOpen = myAdsPanel.hidden;
-
-        myAdsPanel.hidden = !willOpen;
-        myAdsToggle.setAttribute("aria-expanded", String(willOpen));
-
-        if (willOpen && !myAdsLoaded) {
-            await loadMyAds();
-        }
-    });
-
-    document.addEventListener("click", function (event) {
-        if (!account.contains(event.target)) {
-            closeAccountMenu();
-        }
-    });
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeAccountMenu();
-        }
-    });
-
-    checkAccount();
-});
-</script>
-
-
-<!-- УПРАВЛЕНИЕ БОКОВЫМ МЕНЮ -->
-
-<script>
-window.addEventListener("load", function () {
-
-    var button = document.getElementById("menuButton");
-    var menu = document.getElementById("sideMenu");
-    var close = document.getElementById("closeMenu");
-    var overlay = document.getElementById("menuOverlay");
-
-    button.onclick = function () {
-        menu.style.setProperty("right", "0px", "important");
-        overlay.style.setProperty("display", "block", "important");
-    };
-
-    close.onclick = function () {
-        menu.style.setProperty("right", "-320px", "important");
-        overlay.style.setProperty("display", "none", "important");
-    };
-
-    overlay.onclick = function () {
-        menu.style.setProperty("right", "-320px", "important");
-        overlay.style.setProperty("display", "none", "important");
-    };
-
 });
 </script>
 
