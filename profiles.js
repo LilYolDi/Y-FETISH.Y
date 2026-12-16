@@ -1,6 +1,5 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-
     const country = document.getElementById("country");
     const city = document.getElementById("city");
     const goal = document.getElementById("goal");
@@ -11,10 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
 
-    const allCards = document.querySelectorAll(".profile-card");
-
     const cities = {
-
         "Украина": [
             "Киев",
             "Одесса",
@@ -24,7 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "Харьков",
             "Запорожье"
         ],
-
         "Россия": [
             "Москва",
             "Санкт-Петербург",
@@ -32,215 +27,152 @@ document.addEventListener("DOMContentLoaded", function () {
             "Екатеринбург",
             "Новосибирск"
         ]
-
     };
 
+    function getCards() {
+        return Array.from(document.querySelectorAll(".profile-card"));
+    }
 
-    // =========================
-    // ГОРОДА
-    // =========================
+    function getCardCountry(card) {
+        if (card.dataset.country) {
+            return card.dataset.country;
+        }
+
+        const cardCity = card.dataset.city;
+
+        if (cardCity && cities["Украина"].includes(cardCity)) {
+            return "Украина";
+        }
+
+        if (cardCity && cities["Россия"].includes(cardCity)) {
+            return "Россия";
+        }
+
+        return "";
+    }
+
+    function updateCount() {
+        const visibleCards = getCards().filter(function (card) {
+            return card.style.display !== "none";
+        });
+
+        if (count) {
+            count.textContent = visibleCards.length;
+        }
+
+        if (empty) {
+            empty.classList.toggle("hidden", visibleCards.length !== 0);
+        }
+    }
 
     function updateCities() {
-
         if (!country || !city) return;
 
         const selectedCountry = country.value;
 
-        city.innerHTML = `
-            <option value="all">Все города</option>
-        `;
+        city.innerHTML = '<option value="all">Все города</option>';
 
         let cityList = [];
 
         if (selectedCountry === "all") {
-
             cityList = [
                 ...cities["Украина"],
                 ...cities["Россия"]
             ];
-
         } else if (cities[selectedCountry]) {
-
             cityList = cities[selectedCountry];
-
         }
 
         cityList.forEach(function (cityName) {
-
             const option = document.createElement("option");
-
             option.value = cityName;
             option.textContent = cityName;
-
             city.appendChild(option);
-
         });
-
     }
-
-
-    if (country) {
-
-        country.addEventListener("change", function () {
-
-            updateCities();
-
-            if (city) {
-                city.value = "all";
-            }
-
-        });
-
-    }
-
-
-    // =========================
-    // ПОИСК
-    // =========================
 
     function searchProfiles() {
-
         if (!country || !city || !goal) return;
 
         const selectedCountry = country.value;
         const selectedCity = city.value;
         const selectedGoal = goal.value;
 
-        let found = 0;
+        const cards = getCards();
 
-        allCards.forEach(function (card) {
-
-            const cardCountry = card.dataset.country;
-            const cardCity = card.dataset.city;
-            const cardGoal = card.dataset.goal;
+        cards.forEach(function (card) {
+            const cardCountry = getCardCountry(card);
+            const cardCity = card.dataset.city || "";
+            const cardGoal = card.dataset.goal || "";
 
             const countryMatch =
                 selectedCountry === "all" ||
-                cardCountry === selectedCountry;
+                cardCountry === selectedCountry ||
+                (!cardCountry && selectedCity === "all" && selectedGoal === "all");
 
             const cityMatch =
                 selectedCity === "all" ||
                 cardCity === selectedCity;
 
+            // Если у карточки нет данных о цели,
+            // не скрываем её только из-за этого фильтра.
             const goalMatch =
                 selectedGoal === "all" ||
+                !cardGoal ||
                 cardGoal === selectedGoal;
 
-            if (
-                countryMatch &&
-                cityMatch &&
-                goalMatch
-            ) {
-
-                card.style.display = "";
-                found++;
-
-            } else {
-
-                card.style.display = "none";
-
-            }
-
+            card.style.display =
+                countryMatch && cityMatch && goalMatch ? "" : "none";
         });
 
-        if (count) {
-            count.textContent = found;
-        }
-
-        if (empty) {
-
-            if (found === 0) {
-                empty.classList.remove("hidden");
-            } else {
-                empty.classList.add("hidden");
-            }
-
-        }
-
+        updateCount();
     }
 
-
-    // =========================
-    // КНОПКА НАЙТИ
-    // =========================
-
-    if (searchButton) {
-
-        searchButton.addEventListener("click", searchProfiles);
-
-    }
-
-
-    // =========================
-    // СБРОС
-    // =========================
-
-    if (resetButton) {
-
-        resetButton.addEventListener("click", function () {
-
-            if (country) {
-                country.value = "all";
-            }
-
+    if (country) {
+        country.addEventListener("change", function () {
             updateCities();
 
             if (city) {
                 city.value = "all";
             }
+        });
+    }
 
-            if (goal) {
-                goal.value = "all";
-            }
+    if (searchButton) {
+        searchButton.addEventListener("click", searchProfiles);
+    }
 
-            allCards.forEach(function (card) {
+    if (resetButton) {
+        resetButton.addEventListener("click", function () {
+            if (country) country.value = "all";
+
+            updateCities();
+
+            if (city) city.value = "all";
+            if (goal) goal.value = "all";
+
+            getCards().forEach(function (card) {
                 card.style.display = "";
             });
 
-            if (count) {
-                count.textContent = allCards.length;
-            }
-
-            if (empty) {
-                empty.classList.add("hidden");
-            }
-
+            updateCount();
         });
-
     }
 
-
-    // =========================
-    // БОКОВОЕ МЕНЮ
-    // =========================
-
+    // Боковое меню
     const menuButton = document.getElementById("menuButton");
     const closeMenu = document.getElementById("closeMenu");
     const sideMenu = document.getElementById("sideMenu");
     const menuOverlay = document.getElementById("menuOverlay");
 
     function openMenu() {
-
-        if (sideMenu) {
-            sideMenu.classList.add("active");
-        }
-
-        if (menuOverlay) {
-            menuOverlay.classList.add("active");
-        }
-
+        if (sideMenu) sideMenu.classList.add("active");
+        if (menuOverlay) menuOverlay.classList.add("active");
     }
 
     function closeSideMenu() {
-
-        if (sideMenu) {
-            sideMenu.classList.remove("active");
-        }
-
-        if (menuOverlay) {
-            menuOverlay.classList.remove("active");
-        }
-
+        if (sideMenu) sideMenu.classList.remove("active");
+        if (menuOverlay) menuOverlay.classList.remove("active");
     }
 
     if (menuButton) {
@@ -255,55 +187,21 @@ document.addEventListener("DOMContentLoaded", function () {
         menuOverlay.addEventListener("click", closeSideMenu);
     }
 
+    // Начальная загрузка
+    updateCities();
+    updateCount();
 
-    // =========================
-    // ВЫХОД ИЗ АККАУНТА
-    // =========================
+    // Обновляем счётчик, когда на страницу добавляются новые анкеты
+    const profilesContainer = document.getElementById("normalProfiles");
 
-    const logout = document.getElementById("logout");
-
-    if (logout) {
-
-        logout.addEventListener("click", async function () {
-
-            logout.disabled = true;
-
-            try {
-
-                const response = await fetch("/api/auth/logout", {
-                    method: "POST",
-                    credentials: "same-origin"
-                });
-
-                if (!response.ok) {
-                    throw new Error("Не удалось завершить сессию");
-                }
-
-                window.location.href = "./account.html";
-
-            } catch (error) {
-
-                console.error("Ошибка выхода:", error);
-
-                logout.disabled = false;
-
-                alert("Не удалось выйти из аккаунта. Проверьте подключение к интернету.");
-
-            }
-
+    if (profilesContainer) {
+        const observer = new MutationObserver(function () {
+            updateCount();
         });
 
+        observer.observe(profilesContainer, {
+            childList: true,
+            subtree: true
+        });
     }
-
-
-    // =========================
-    // НАЧАЛЬНАЯ ЗАГРУЗКА
-    // =========================
-
-    updateCities();
-
-    if (count) {
-        count.textContent = allCards.length;
-    }
-
 });
