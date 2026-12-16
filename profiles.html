@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="./profiles.css">
 
     <style>
+        /* Сетка анкет */
         .profiles {
             display: grid !important;
             grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -86,17 +87,31 @@
         .seo-content p {
             margin: 0 0 15px;
         }
+
+        /* Убираем элементы аккаунта */
+        .account,
+        .account-icon,
+        #account,
+        #accountButton,
+        .account-button,
+        .profile-account,
+        .user-account,
+        .login-button,
+        .register-button,
+        a[href="account.html"],
+        a[href="./account.html"],
+        a[href="/account.html"] {
+            display: none !important;
+        }
     </style>
 </head>
 
 <body>
 
 <header class="header">
-
     <div class="logo logo-gold">Y-FETISH</div>
 
     <div class="header-right">
-
         <button
             id="menuButton"
             class="menu-button"
@@ -105,14 +120,10 @@
         >
             ☰
         </button>
-
     </div>
-
 </header>
 
-
 <!-- БОКОВОЕ МЕНЮ -->
-
 <aside id="sideMenu" class="side-menu">
 
     <button
@@ -145,11 +156,9 @@
 
 <div id="menuOverlay" class="menu-overlay"></div>
 
-
 <main class="main">
 
     <section class="top-section">
-
         <div>
             <h1 style="background:linear-gradient(180deg,#fff2b0 0%,#f5d46a 28%,#c58a18 58%,#ffe99a 78%,#a96d08 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">
                 Анкеты
@@ -163,12 +172,9 @@
         <a href="./publish.html" class="create-button">
             + Создать анкету
         </a>
-
     </section>
 
-
     <!-- ФИЛЬТРЫ -->
-
     <section class="filters">
 
         <div class="filter">
@@ -202,9 +208,7 @@
 
     </section>
 
-
     <div class="results-header">
-
         <div>
             Найдено:
             <strong id="count">0</strong>
@@ -213,12 +217,9 @@
         <button id="resetButton" class="reset-button" type="button">
             Сбросить
         </button>
-
     </div>
 
-
     <!-- VIP АНКЕТЫ -->
-
     <div class="vip-title">
         ⭐️ VIP Анкеты
     </div>
@@ -295,9 +296,7 @@
 
     </div>
 
-
     <!-- ОБЫЧНЫЕ АНКЕТЫ -->
-
     <div class="section-title normal-title">
         ⭐️ Обычные Анкеты
     </div>
@@ -366,7 +365,6 @@
 
     </div>
 
-
     <section id="empty" class="empty-state hidden">
         <div class="empty-icon">◌</div>
         <h2>Анкеты не найдены</h2>
@@ -375,9 +373,7 @@
 
 </main>
 
-
 <!-- SEO-ТЕКСТ -->
-
 <section class="seo-content">
 
     <h2>BDSM знакомства и анкеты в Украине</h2>
@@ -416,17 +412,13 @@
 
 </section>
 
-
 <!-- FOOTER -->
-
 <footer class="footer">
     <strong class="logo-gold">Y-FETISH</strong>
     <span>Знакомства и анкеты</span>
 </footer>
 
-
 <!-- КНОПКА TELEGRAM -->
-
 <a
     href="https://t.me/Y_FETISH"
     target="_blank"
@@ -436,14 +428,35 @@
     Y-FETISH Чат
 </a>
 
-
 <!-- ОСНОВНОЙ СКРИПТ ФИЛЬТРОВ И МЕНЮ -->
-
 <script src="./profiles.js" defer></script>
 
+<!-- УДАЛЕНИЕ ССЫЛОК НА АККАУНТ -->
+<script>
+(function () {
+    function removeAccountElements() {
+        document.querySelectorAll(
+            'a[href*="account.html"], a[href*="/login"], a[href*="/register"], ' +
+            '.account, .account-icon, #account, #accountButton, ' +
+            '.account-button, .profile-account, .user-account, ' +
+            '.login-button, .register-button'
+        ).forEach(function (element) {
+            element.remove();
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", removeAccountElements);
+
+    const observer = new MutationObserver(removeAccountElements);
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
 
 <!-- ЗАГРУЗКА АНКЕТ ИЗ SUPABASE -->
-
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -480,7 +493,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!Array.isArray(ads) || ads.length === 0) {
             updatePageCount();
-
             return;
         }
 
@@ -534,7 +546,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (ad.telegram) {
                 let username = String(ad.telegram).trim();
-
                 username = username.replace(/^@/, "");
 
                 if (/^[a-zA-Z0-9_]{5,32}$/.test(username)) {
